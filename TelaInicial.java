@@ -27,6 +27,9 @@ telaInicial.add(botaoConsltar);
 
 janelaInicial.add(telaInicial);
 
+janelaInicial.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+janelaInicial.setLocationRelativeTo(null);
+
 janelaInicial.setVisible(true);
     }
 

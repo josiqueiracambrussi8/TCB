@@ -1,11 +1,19 @@
-package view;
+    package view;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.*;
 
+import controller.RegistroController;
+
 public class TelaRegistro {
     public static void main(String[] args) {
+
+        JButton btnRegistrar = new JButton("REGISTRAR");
+
+        SpinnerNumberModel numero0 =  new SpinnerNumberModel(0, 0, null, 1);
 
         TelaReino associaBoolAnim = new TelaReino();
         boolean animal = associaBoolAnim.getBool();
@@ -77,7 +85,7 @@ public class TelaRegistro {
         JTextField classe = new JTextField();
         JTextField habitat = new JTextField();
         JTextField ondeVisto = new JTextField();
-        JSpinner quantidadeVista = new JSpinner();
+        JSpinner quantidadeVista = new JSpinner(numero0);
         JTextArea caracteristicas = new JTextArea();
         caracteristicas.setLineWrap(true);
         JTextField peridodoReproducao = new JTextField();
@@ -208,7 +216,58 @@ public class TelaRegistro {
             telaRegistro.add(estrategiaNutricional);
         }
 
+                //BOTÃO REGISTRAR
+        btnRegistrar.setBackground(Color.YELLOW);
+        btnRegistrar.setForeground(Color.BLACK);
+        btnRegistrar.addActionListener(new ActionListener() {
+            @Override 
+            public void actionPerformed(ActionEvent e){
+                RegistroController controller = new RegistroController();
+
+                String nomeCientStrng = nomeCientifico.getText();
+                String nomePopulStrng = nomePopular.getText();
+                String filoStrng = filo.getText();
+                String calsseStrng = classe.getText();
+                String habitatStrng = habitat.getText();
+                String ondeVistoStrng = ondeVisto.getText();
+                int quantoVistoStrng = (Integer) quantidadeVista.getValue();
+                String caractestcaStrng = caracteristicas.getText();
+                String periodoReprStrng = peridodoReproducao.getText();
+                String statusNativistrng = statusNatividade.getText();
+
+                if(animal == true){
+                    String habitoStrng = habito.getText();
+                    String dietaStrng = dieta.getText();
+                    String periodoGestStrng = periodoGestacao.getText();
+                    String comportSociStrng = comportamentoSocial.getText();
+                    String migraSStrng = migracao.getText();
+                    int extencaoTerr = (Integer) extensaoTerritorial.getValue();
+
+                            //ASSOCIAÇÃO CONTROLLER ANIMAL
+                    controller.cadastrarAnimal(nomeCientStrng, nomePopulStrng, filoStrng, calsseStrng, habitatStrng,
+                         ondeVistoStrng, quantoVistoStrng, caractestcaStrng, periodoReprStrng, statusNativistrng,
+                        habitatStrng, dietaStrng, periodoGestStrng, comportSociStrng, migraSStrng, extencaoTerr);
+                } else{
+                    String grupoEvoStrng = grupoEvolutivo.getText();
+                    String tipoSoloStrng = tipoDeSolo.getText();
+                    String necessidadeLuxStrng = necessidadeLuz.getText();
+                    String necessidadeAguaStrng = necessidadeAgua.getText();
+                    String estategiaNutriStrng = estrategiaNutricional.getText();
+                            //ASSOCIAÇÃO CONTROLLER PLANTA
+                    controller.cadastrarPlanta(nomeCientStrng, nomePopulStrng, filoStrng, calsseStrng, habitatStrng,
+                         ondeVistoStrng, quantoVistoStrng, caractestcaStrng, periodoReprStrng, statusNativistrng,
+                        grupoEvoStrng, tipoSoloStrng, necessidadeLuxStrng, necessidadeAguaStrng, estategiaNutriStrng);
+                }
+
+            }
+        }); 
+
+        telaRegistro.add(btnRegistrar);
+
         janelaRegistro.add(telaRegistro);
+
+        janelaRegistro.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        janelaRegistro.setLocationRelativeTo(null);
 
         janelaRegistro.setVisible(true);
 

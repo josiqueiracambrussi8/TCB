@@ -1,9 +1,18 @@
+package view;
 
 import javax.swing.*;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class TelaReino {
+
+    static boolean animal = false;
+
+    static boolean getBool(){
+        return animal;
+    }
  public static void main(String[] args) {
     JFrame janelaReino = new JFrame();
     JPanel telaReino = new JPanel();
@@ -25,7 +34,18 @@ public class TelaReino {
 
     janelaReino.add(telaReino);
 
+    janelaReino.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    janelaReino.setLocationRelativeTo(null);
+
     janelaReino.setVisible(true);
+
+    botaoAnimal.addActionListener(new ActionListener() {
+        @Override 
+        public void actionPerformed(ActionEvent e){
+            animal = true;
+        }
+    });
+
  }
     
 }
