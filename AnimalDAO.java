@@ -5,7 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 
-import model.Animal;
+import br.edu.ifpr.model.Animal;
 
 public class AnimalDAO {
         public void inserir(Animal animal){
@@ -42,7 +42,7 @@ public class AnimalDAO {
             }
 
             //RESET SQL
-            sql = "INSERT  INTO especime_animal(id_especime, habito, dieta, comportamento_social, "+
+            sql = "INSERT  INTO especime_animal(id_especime_An, habito, dieta, comportamento_social, "+
         "periodo_gestacao, migracao, extensao_territorio) VALUES (?, ?, ?, ?, ?, ?, ?);";
 
             //PEGA DADOS FILHA COM CHAVE ORIMARIA PAI = HERANÇA

@@ -1,4 +1,4 @@
-package view;
+package br.edu.ifpr.view;
 
 import javax.swing.*;
 
@@ -10,7 +10,7 @@ public class TelaReino {
 
     static boolean animal = false;
 
-    static boolean getBool(){
+    public static boolean getBool(){
         return animal;
     }
  public static void main(String[] args) {

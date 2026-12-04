@@ -1,4 +1,4 @@
-    package view;
+package br.edu.ifpr.view;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -6,7 +6,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.*;
 
-import controller.RegistroController;
+import br.edu.ifpr.controller.RegistroController;
 
 public class TelaRegistro {
     public static void main(String[] args) {

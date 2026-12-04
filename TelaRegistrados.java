@@ -1,4 +1,4 @@
-package view;
+package br.edu.ifpr.view;
 
 import javax.swing.*;
 
@@ -12,11 +12,11 @@ public class TelaRegistrados {
         JFrame janelaBotoes = new JFrame();
         JPanel telaBotoes = new JPanel();
             telaBotoes.setLayout(new BoxLayout(telaBotoes, BoxLayout.Y_AXIS));
-     
-        JScrollPane rolaTela = new JScrollPane(telaBotoes);
 
         NomeEspCnsltDAO daoBtns = new NomeEspCnsltDAO();
         daoBtns.select(telaBotoes);
+
+        JScrollPane rolaTela = new JScrollPane(telaBotoes);
 
         janelaBotoes.add(rolaTela);
 
