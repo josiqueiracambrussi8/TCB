@@ -1,12 +1,18 @@
 package view;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.*;
 
 public class TelaEscolha {
-    public static void main(String[] args) {
-    JFrame janelaInicial = new JFrame();
+    public TelaEscolha() {
+
+    }
+
+    public void telaEscolha() {
+    JFrame janelaEscolha = new JFrame();
     JPanel telaInicial = new JPanel();
     JButton botaoRegistrar = new JButton("REGISTRAR");
     JButton botaoConsltar = new JButton("CONSULTAR");
@@ -25,12 +31,31 @@ botaoConsltar.setForeground(Color.BLACK);
 
 telaInicial.add(botaoConsltar);
 
-janelaInicial.add(telaInicial);
+janelaEscolha.add(telaInicial);
 
-janelaInicial.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-janelaInicial.setLocationRelativeTo(null);
+janelaEscolha.setSize(400, 600);
+janelaEscolha.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+janelaEscolha.setLocationRelativeTo(null);
 
-janelaInicial.setVisible(true);
+janelaEscolha.setVisible(true);
+
+        botaoRegistrar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                TelaRegistro telaReg = new TelaRegistro();
+                telaReg.telaRegistro();
+                janelaEscolha.dispose();
+            }
+        });
+
+                botaoConsltar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                TelaRegistrados telaRegstod = new TelaRegistrados();
+                telaRegstod.telaRegistrados();
+                janelaEscolha.dispose();
+            }
+        });
     }
 
 }

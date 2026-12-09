@@ -10,12 +10,9 @@ import model.Planta;
 import view.TelaReino;
 
 public class ConsultaDAO {
-    public void consulta(Animal animal, Planta planta){
+    public void consulta(int idAtual, Animal animal, Planta planta){
         TelaReino associaBollAni = new TelaReino();
         Boolean animalTF = associaBollAni.getBool();
-
-        NomeEspCnsltDAO associaId = new NomeEspCnsltDAO();
-        int id = associaId.getId();
 
             Connection conexao = null;
             PreparedStatement stmt = null;
@@ -28,13 +25,13 @@ public class ConsultaDAO {
             try {
                 conexao = Conexao.getInstancia().conectar();
                 stmt = conexao.prepareStatement(sqlA);
-                stmt.setInt(1, id);
+                stmt.setInt(1, idAtual);
                 rs = stmt.executeQuery();
 
                 while (rs.next()) {
                     animal.setId(rs.getInt("id_especime"));
                     animal.setNomeCientifico(rs.getString("nome_cientifico"));
-                    animal.setNomePopular(rs.getString("nome_pupolar"));
+                    animal.setNomePopular(rs.getString("nome_popular"));
                     animal.setFilo(rs.getString("filo"));
                     animal.setClasse(rs.getString("classe"));
                     animal.setHabitat(rs.getString("habitat"));
@@ -47,6 +44,7 @@ public class ConsultaDAO {
                     animal.setHabito(rs.getString("habito"));
                     animal.setDieta(rs.getString("dieta"));
                     animal.setComportamentoSocial(rs.getString("comportamento_social"));
+                    animal.setPeriodoGestacao(rs.getString("periodo_gestacao"));
                     animal.setMigracao(rs.getString("migracao"));
                     animal.setExtencaoTerritorial(rs.getInt("extensao_territorio"));
                 }
@@ -60,14 +58,14 @@ public class ConsultaDAO {
 
             try {
                 conexao = Conexao.getInstancia().conectar();
-                stmt = conexao.prepareStatement(sqlP);
-                stmt.setInt(1, id);
+                stmt = conexao.prepareStatement(sqlP);  
+                stmt.setInt(1, idAtual);
                 rs = stmt.executeQuery();
 
                 while (rs.next()) {
                     planta.setId(rs.getInt("id_especime"));
                     planta.setNomeCientifico(rs.getString("nome_cientifico"));
-                    planta.setNomePopular(rs.getString("nome_pupolar"));
+                    planta.setNomePopular(rs.getString("nome_popular"));
                     planta.setFilo(rs.getString("filo"));
                     planta.setClasse(rs.getString("classe"));
                     planta.setHabitat(rs.getString("habitat"));

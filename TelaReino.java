@@ -34,6 +34,7 @@ public class TelaReino {
 
     janelaReino.add(telaReino);
 
+    janelaReino.setSize(400, 600);
     janelaReino.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     janelaReino.setLocationRelativeTo(null);
 
@@ -43,6 +44,19 @@ public class TelaReino {
         @Override 
         public void actionPerformed(ActionEvent e){
             animal = true;
+            TelaEscolha telaEsc = new TelaEscolha();
+            telaEsc.telaEscolha();
+            janelaReino.dispose();
+        }
+    });
+
+        botaoPlanta.addActionListener(new ActionListener() {
+        @Override 
+        public void actionPerformed(ActionEvent e){
+            animal = false;
+            TelaEscolha telaEsc = new TelaEscolha();
+            telaEsc.telaEscolha();
+            janelaReino.dispose();
         }
     });
 

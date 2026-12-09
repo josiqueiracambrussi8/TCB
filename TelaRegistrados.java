@@ -7,7 +7,11 @@ import jdbc.NomeEspCnsltDAO;
 import java.awt.*;
 
 public class TelaRegistrados {
-    public static void main(String[] args){
+    public TelaRegistrados() {
+        
+    }
+
+    public void telaRegistrados(){
 
         JFrame janelaBotoes = new JFrame();
         JPanel telaBotoes = new JPanel();

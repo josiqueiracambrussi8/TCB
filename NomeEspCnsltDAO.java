@@ -4,16 +4,19 @@ import  java.sql.*;
 
 import javax.swing.*;
 
+import view.TelaConsulta;
 import view.TelaReino;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class NomeEspCnsltDAO {
-    static int id = 0;
+//    static int id = 0;
 
-    public static int getId(){
-        return id;
-    }
+ //   public static int getId(){
+   //     return id;
+    //}
 
     public void select(JPanel telaBotao){
 
@@ -41,7 +44,6 @@ public class NomeEspCnsltDAO {
 
             while (rs.next()) {
             int idEspTR = rs.getInt("id_especime");
-            id = idEspTR;
             
             String nomeCientTR = rs.getString("nome_cientifico");
 
@@ -57,6 +59,15 @@ public class NomeEspCnsltDAO {
             botaoDados.setBackground(Color.GREEN);
             }
 
+            final int idAtual = idEspTR;
+
+            botaoDados.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    TelaConsulta telaConsulta = new TelaConsulta();
+                    telaConsulta.telaDados(idAtual);
+                }
+            });
 
             telaBotao.add(botaoDados);
             

@@ -9,7 +9,11 @@ import javax.swing.*;
 import controller.RegistroController;
 
 public class TelaRegistro {
-    public static void main(String[] args) {
+    public TelaRegistro() {
+        
+    }
+
+    public void telaRegistro() {
 
         JButton btnRegistrar = new JButton("REGISTRAR");
 
