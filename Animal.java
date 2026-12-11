@@ -7,7 +7,7 @@ public class Animal extends Especime {
     private String periodoGestacao;
     private String comportamentoSocial;
     private String migracao;
-    private int extencaoTerritorial;
+    private String extencaoTerritorial;
 
     public Animal(){
 
@@ -29,7 +29,7 @@ public class Animal extends Especime {
     public String getMigracao() {
         return migracao;
     }
-    public int getExtencaoTerritorial() {
+    public String getExtencaoTerritorial() {
         return extencaoTerritorial;
     }
 
@@ -55,7 +55,7 @@ public class Animal extends Especime {
         this.migracao = migracao;
     }
 
-    public void setExtencaoTerritorial(int extencaoTerritorial) {
+    public void setExtencaoTerritorial(String extencaoTerritorial) {
         this.extencaoTerritorial = extencaoTerritorial;
     }
 }

@@ -13,7 +13,7 @@ public class TelaReino {
     public static boolean getBool(){
         return animal;
     }
- public static void main(String[] args) {
+ public void telaReino() {
     JFrame janelaReino = new JFrame();
     JPanel telaReino = new JPanel();
     JButton botaoAnimal = new JButton("ANIMAL");

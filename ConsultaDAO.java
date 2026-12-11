@@ -46,7 +46,7 @@ public class ConsultaDAO {
                     animal.setComportamentoSocial(rs.getString("comportamento_social"));
                     animal.setPeriodoGestacao(rs.getString("periodo_gestacao"));
                     animal.setMigracao(rs.getString("migracao"));
-                    animal.setExtencaoTerritorial(rs.getInt("extensao_territorio"));
+                    animal.setExtencaoTerritorial(rs.getString("extensao_territorio"));
                 }
 
             } catch (Exception e) {

@@ -3,24 +3,39 @@ package view;
 import javax.swing.*;
 
 import jdbc.ConsultaDAO;
+import jdbc.Delete;
 import model.Animal;
 import model.Especime;
 import model.Planta;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class TelaConsulta {
     public TelaConsulta() {
 
     }
 
-    public void telaDados(int idAtual){
+    public void telaConsulta(int idAtual){
         TelaReino associaBoolAnim = new TelaReino();
         boolean animal = associaBoolAnim.getBool();
 
         Animal animalC = new Animal();
         Planta plantaC = new Planta();
         Especime especime = new Especime();
+
+        JButton botaoEdita = new JButton("EDITAR");
+        botaoEdita.setForeground(Color.BLACK);
+        botaoEdita.setBackground(Color.ORANGE);
+
+        JButton botaoVolta = new JButton("VOLTAR");
+        botaoVolta.setForeground(Color.BLACK);
+        botaoVolta.setBackground(Color.MAGENTA);
+
+        JButton botaoExcluir = new JButton("EXCLUIR");
+        botaoExcluir.setForeground(Color.BLACK);
+        botaoExcluir.setBackground(Color.YELLOW);
 
         ConsultaDAO cnsltDAO = new ConsultaDAO();
         cnsltDAO.consulta(idAtual, animalC, plantaC);;
@@ -240,6 +255,39 @@ public class TelaConsulta {
             telaConsulta.add(esatratNutr);
 
         }
+
+        botaoEdita.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                TelaEdita telaEditar = new TelaEdita();
+                telaEditar.telaEdicao(idAtual);
+                janelaConsulta.dispose();
+            }
+        });
+
+        botaoVolta.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                TelaRegistrados telaRegisVoltar = new TelaRegistrados();
+                telaRegisVoltar.telaRegistrados();
+                janelaConsulta.dispose();
+            }
+            
+        });
+
+        botaoExcluir.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                Delete delete = new Delete();
+                delete.delete(idAtual);
+                
+            }
+            
+        });
+
+        telaConsulta.add(botaoEdita);
+             telaConsulta.add(botaoVolta);
+                telaConsulta.add(botaoExcluir);
 
         janelaConsulta.add(telaConsulta);
 

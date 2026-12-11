@@ -12,21 +12,16 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class NomeEspCnsltDAO {
-//    static int id = 0;
-
- //   public static int getId(){
-   //     return id;
-    //}
 
     public void select(JPanel telaBotao){
 
         TelaReino associaBoolAnim = new TelaReino();
         boolean animal = associaBoolAnim.getBool();
 
-        String sqlA = "SELECT id_especime, nome_cientifico, nome_popular FROM especime_animal INNER JOIN especime ON " + 
+        String sqlA = "SELECT especime.id_especime, nome_cientifico, nome_popular FROM especime_animal INNER JOIN especime ON " + 
         "especime_animal.id_especime_An = especime.id_especime";
 
-        String sqlP = "SELECT id_especime, nome_cientifico, nome_popular FROM especime_planta INNER JOIN especime ON " +
+        String sqlP = "SELECT especime.id_especime, nome_cientifico, nome_popular FROM especime_planta INNER JOIN especime ON " +
         "especime_planta.id_especime_Pl = especime.id_especime";
 
         Connection conexao = null;
@@ -40,6 +35,7 @@ public class NomeEspCnsltDAO {
             }else{
                 stmt = conexao.prepareStatement(sqlP);
             }
+            
             rs = stmt.executeQuery();
 
             while (rs.next()) {
@@ -65,7 +61,7 @@ public class NomeEspCnsltDAO {
                 @Override
                 public void actionPerformed(ActionEvent e) {
                     TelaConsulta telaConsulta = new TelaConsulta();
-                    telaConsulta.telaDados(idAtual);
+                    telaConsulta.telaConsulta(idAtual);
                 }
             });
 

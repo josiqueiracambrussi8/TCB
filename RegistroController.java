@@ -9,7 +9,7 @@ import model.Planta;
 public class RegistroController {
     public void cadastrarAnimal(String nomeCient, String nomePopu, String filox, String classex, String habitax,
         String ondeVistox, int quantoVistox, String caracteristix, String periodoReprodx, String statusNativx,
-    String habitox, String dietax, String periodoGestx, String comportSocix, String migracx, int extencTerrx){
+    String habitox, String dietax, String periodoGestx, String comportSocix, String migracx, String extencTerrx){
             Animal animal = new Animal();
             animal.setNomeCientifico(nomeCient);
             animal.setNomePopular(nomePopu);

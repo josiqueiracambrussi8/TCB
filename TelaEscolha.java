@@ -16,8 +16,9 @@ public class TelaEscolha {
     JPanel telaInicial = new JPanel();
     JButton botaoRegistrar = new JButton("REGISTRAR");
     JButton botaoConsltar = new JButton("CONSULTAR");
+    JButton botaoVoltar = new JButton("VOLTAR");
 
-telaInicial.setLayout(new GridLayout(2, 1, 10, 10));
+telaInicial.setLayout(new GridLayout(3, 1, 10, 10));
 botaoRegistrar.setPreferredSize(new Dimension(300, 100));
 botaoConsltar.setPreferredSize(new Dimension(300, 100));
 
@@ -30,6 +31,11 @@ botaoConsltar.setBackground(Color.RED);
 botaoConsltar.setForeground(Color.BLACK);
 
 telaInicial.add(botaoConsltar);
+
+botaoVoltar.setForeground(Color.BLACK);
+botaoVoltar.setBackground(Color.MAGENTA);
+
+telaInicial.add(botaoVoltar);
 
 janelaEscolha.add(telaInicial);
 
@@ -55,6 +61,16 @@ janelaEscolha.setVisible(true);
                 telaRegstod.telaRegistrados();
                 janelaEscolha.dispose();
             }
+        });
+
+        botaoVoltar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent arg0) {
+                TelaReino telaReinoVolta = new TelaReino();
+                telaReinoVolta.telaReino();
+                janelaEscolha.dispose();
+            }
+            
         });
     }
 

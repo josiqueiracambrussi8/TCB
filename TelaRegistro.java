@@ -25,6 +25,11 @@ public class TelaRegistro {
         JFrame janelaRegistro = new JFrame();
         JPanel telaRegistro = new JPanel();
 
+        JButton botaoVolta = new JButton("VOLTAR");
+
+        botaoVolta.setForeground(Color.BLACK);
+        botaoVolta.setBackground(Color.MAGENTA);
+
         janelaRegistro.setSize(400, 600);
         janelaRegistro.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         janelaRegistro.setLocationRelativeTo(null);
@@ -134,7 +139,7 @@ public class TelaRegistro {
         JTextField periodoGestacao = new JTextField();
         JTextArea comportamentoSocial = new JTextArea();
         JTextArea migracao = new JTextArea();
-        JSpinner extensaoTerritorial = new JSpinner();
+        JTextField extensaoTerritorial = new JTextField();
 
         //PLANTA
         JLabel grupoEvolutivoJLabel = new JLabel("Grupo Evolutivo: ");
@@ -202,9 +207,9 @@ public class TelaRegistro {
             telaRegistro.add(periodoGestacaoJLabel);
             telaRegistro.add(periodoGestacao);
             telaRegistro.add(comportamentoSocialJLabel);
-            telaRegistro.add(comportamentoSocial);
+            telaRegistro.add(new JScrollPane(comportamentoSocial));
             telaRegistro.add(migracaoJLabel);
-            telaRegistro.add(migracao);
+            telaRegistro.add(new JScrollPane(migracao));
             telaRegistro.add(extensaoTerritorialJLabel);
             telaRegistro.add(extensaoTerritorial);
         }else {
@@ -245,7 +250,7 @@ public class TelaRegistro {
                     String periodoGestStrng = periodoGestacao.getText();
                     String comportSociStrng = comportamentoSocial.getText();
                     String migraSStrng = migracao.getText();
-                    int extencaoTerr = (Integer) extensaoTerritorial.getValue();
+                    String extencaoTerr = extensaoTerritorial.getText();
 
                             //ASSOCIAÇÃO CONTROLLER ANIMAL
                     controller.cadastrarAnimal(nomeCientStrng, nomePopulStrng, filoStrng, calsseStrng, habitatStrng,
@@ -266,6 +271,16 @@ public class TelaRegistro {
             }
         }); 
 
+        botaoVolta.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                TelaEscolha telaEscolhaVoltar = new TelaEscolha();
+                telaEscolhaVoltar.telaEscolha();
+            }
+            
+        });
+
+        telaRegistro.add(botaoVolta);
         telaRegistro.add(btnRegistrar);
 
         janelaRegistro.add(telaRegistro);
